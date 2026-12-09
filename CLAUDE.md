@@ -38,6 +38,17 @@ Each project has its own README.md with:
 
 Always check the project's README for localized information before working on it.
 
+## Secrets (git-crypt)
+
+Secrets live in `.00-secrets/`, transparently encrypted with git-crypt: plaintext in your working
+tree, encrypted in git. Put EVERY secret there — nothing secret goes elsewhere (only exceptions:
+personal/per-developer files, the git-crypt key itself, and the API keys the project owner chose to keep in the MCP configuration (`.mcp.json`, `opencode.jsonc` or `opencode.json`)).
+
+- New machine / fresh clone: run `git-crypt unlock <key>` (key from your password manager) BEFORE
+  building or running anything — otherwise `.00-secrets/` files are unreadable (still encrypted).
+- The git-crypt key is the ONLY backup → keep it in a password manager.
+- Runbook: `docs/git-encryption.md` · non-violable rules: `docs/SECURITY.md`.
+
 ## Summary of Key Commands
 
 - `mb` or `update memory bank` - Trigger Memory Bank update
