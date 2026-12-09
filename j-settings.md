@@ -50,6 +50,12 @@
 @start-frontend: cd frontend && npm start
 @stop-frontend: Get-NetTCPConnection -LocalPort 4200 | ForEach-Object { Stop-Process -Id $_.OwningProcess }
 
+## Deploy
+@deploy-script: bash scripts/deploy.sh
+@domain: none
+@backup-script: none
+@restore-script: none
+
 ## Code Navigation
 @code-nav-local: lsai
 @code-nav-external: xmp4

@@ -23,6 +23,16 @@ public class TodoApiTests(WebApplicationFactory<Program> factory)
     }
 
     [Fact]
+    public async Task Health_returns_ok()
+    {
+        var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/api/health", Cancel);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
     public async Task Post_without_title_is_rejected()
     {
         var client = factory.CreateClient();

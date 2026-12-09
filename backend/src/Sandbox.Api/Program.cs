@@ -12,6 +12,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.MapGet("/api/health", () => Results.Ok(new { status = "ok" }));
+
 var todos = app.MapGroup("/api/todos");
 
 todos.MapGet("/", (TodoStore store) => store.All());
