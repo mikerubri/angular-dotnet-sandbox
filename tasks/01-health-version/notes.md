@@ -41,7 +41,7 @@ Flow: j-step
 - Organization: nothing shared and nothing shared changes — `AppVersion` and the `Health` record are used
   by /api/health only, both in Sandbox.Api.
 - Block: 01-health-version
-- Checked by the user: pending
+- Checked by the user: ok ("No va bene così", before /dev:j-close)
 
 ## Status
 - [ ] Closed (/dev:j-close)

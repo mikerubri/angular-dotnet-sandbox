@@ -1,7 +1,7 @@
 §MBEL:5.0
 
 [FOCUS]
-@state::LISTEN
+@state::CLOSE
 @feature::01-health-version
 @branch::feature/01-health-version
 @flow::j-step{step#1}
