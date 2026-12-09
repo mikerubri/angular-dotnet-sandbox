@@ -44,4 +44,4 @@ Flow: j-step
 - Checked by the user: ok ("No va bene così", before /dev:j-close)
 
 ## Status
-- [ ] Closed (/dev:j-close)
+- [x] Closed (/dev:j-close)

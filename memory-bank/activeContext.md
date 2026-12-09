@@ -1,12 +1,7 @@
 §MBEL:5.0
 
 [FOCUS]
-@state::CLOSE
-@feature::01-health-version
-@branch::feature/01-health-version
-@flow::j-step{step#1}
-@plan::tasks/01-health-version/plan.md
->block::01-health-version✓{/api/health→version=AppVersion.Current}
+@state::IDLE
 
 [CONTEXT]
 ©User>studying::Course{how-deploy-works,m01-tre-modi,exercise§7.point5}
