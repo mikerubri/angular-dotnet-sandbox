@@ -1,0 +1,2 @@
+# Shell scripts run on Linux runners too: always LF
+*.sh text eol=lf
