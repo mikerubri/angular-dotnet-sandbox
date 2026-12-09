@@ -1,0 +1,11 @@
+@Sandbox.Api_HostAddress = http://localhost:5094
+
+GET {{Sandbox.Api_HostAddress}}/api/todos/
+Accept: application/json
+
+###
+
+POST {{Sandbox.Api_HostAddress}}/api/todos/
+Content-Type: application/json
+
+{ "title": "Prova" }

@@ -1,0 +1,23 @@
+<main>
+  <h1>Todos</h1>
+
+  <form (submit)="$event.preventDefault(); add(title)">
+    <input #title placeholder="New todo" aria-label="New todo" />
+    <button type="submit">Add</button>
+  </form>
+
+  @if (error(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+
+  <ul>
+    @for (todo of items(); track todo.id) {
+      <li>
+        {{ todo.title }}
+        <button type="button" (click)="remove(todo.id)" [attr.aria-label]="'Delete ' + todo.title">×</button>
+      </li>
+    } @empty {
+      <li class="empty">Nothing to do.</li>
+    }
+  </ul>
+</main>
