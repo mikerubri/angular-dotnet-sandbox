@@ -56,6 +56,11 @@
 @backup-script: none
 @restore-script: none
 
+## CI/CD
+@production-branch: production
+@ci-merge: manual
+@ci-platform: github
+
 ## Code Navigation
 @code-nav-local: lsai
 @code-nav-external: xmp4
