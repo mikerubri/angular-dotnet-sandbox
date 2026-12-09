@@ -8,7 +8,7 @@ A todo list: an ASP.NET Core minimal API keeps the todos in memory, an Angular a
 | Folder | Content |
 |---|---|
 | `backend/src/Sandbox.Api` | .NET 10 minimal API: `GET/POST /api/todos`, `DELETE /api/todos/{id}` |
-| `backend/tests/Sandbox.Api.Tests` | xUnit integration tests (`WebApplicationFactory`) |
+| `backend/tests/Sandbox.Api.Tests` | xUnit v3 integration tests (`WebApplicationFactory`) |
 | `frontend` | Angular 22 app (standalone, zoneless, Vitest) |
 
 ## Requirements
@@ -26,6 +26,6 @@ cd frontend && npm install && npm start            # app on http://localhost:420
 ## Test and build
 
 ```
-dotnet test Sandbox.slnx
+dotnet test --solution Sandbox.slnx
 cd frontend && npx ng test --watch=false && npx ng build
 ```
