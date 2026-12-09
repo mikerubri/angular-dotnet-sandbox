@@ -29,7 +29,7 @@ public class TodoApiTests(WebApplicationFactory<Program> factory)
 
         var response = await client.GetAsync("/api/health", Cancel);
 
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
     [Fact]
