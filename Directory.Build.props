@@ -1,0 +1,15 @@
+<Project>
+  <!-- The gate's properties of the ai-agent lint pack (lint-rules/csharp/native/Directory.Build.props):
+       every warning is an error — the compiler's, the nullable analysis included, and the analyzer's
+       (the SDK's standard level, plus the rules .editorconfig lists one by one) — and the NuGet audit
+       of every transitive package. How the projects are built stays in their own .csproj. -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+  </PropertyGroup>
+</Project>

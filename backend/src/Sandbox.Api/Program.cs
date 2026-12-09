@@ -39,7 +39,7 @@ public record Todo(int Id, string Title);
 
 public record NewTodo(string? Title);
 
-public sealed class TodoStore
+public class TodoStore
 {
     private readonly ConcurrentDictionary<int, Todo> _items = new();
     private int _nextId;

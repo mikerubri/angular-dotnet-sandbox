@@ -7,16 +7,19 @@ namespace Sandbox.Api.Tests;
 public class TodoApiTests(WebApplicationFactory<Program> factory)
     : IClassFixture<WebApplicationFactory<Program>>
 {
+    private static CancellationToken Cancel => TestContext.Current.CancellationToken;
+
     [Fact]
     public async Task Post_then_get_returns_the_new_todo()
     {
         var client = factory.CreateClient();
 
-        var created = await client.PostAsJsonAsync("/api/todos/", new { title = "Write tests" });
+        var created = await client.PostAsJsonAsync("/api/todos/", new { title = "Write tests" }, Cancel);
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
 
-        var all = await client.GetFromJsonAsync<List<Todo>>("/api/todos/");
-        Assert.Contains(all!, t => t.Title == "Write tests");
+        var all = await client.GetFromJsonAsync<List<Todo>>("/api/todos/", Cancel);
+        Assert.NotNull(all);
+        Assert.Contains(all, t => t.Title == "Write tests");
     }
 
     [Fact]
@@ -24,7 +27,7 @@ public class TodoApiTests(WebApplicationFactory<Program> factory)
     {
         var client = factory.CreateClient();
 
-        var response = await client.PostAsJsonAsync("/api/todos/", new { title = " " });
+        var response = await client.PostAsJsonAsync("/api/todos/", new { title = " " }, Cancel);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
@@ -34,7 +37,7 @@ public class TodoApiTests(WebApplicationFactory<Program> factory)
     {
         var client = factory.CreateClient();
 
-        var response = await client.DeleteAsync("/api/todos/9999");
+        var response = await client.DeleteAsync("/api/todos/9999", Cancel);
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
