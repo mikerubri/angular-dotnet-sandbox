@@ -1,0 +1,27 @@
+# The CD of the project: what reaches the production branch is deployed.
+# windows-latest: scripts/deploy.sh deploys to a fake local server and uses PowerShell; the runner
+# is thrown away when the job ends, so the deploy proves the five steps, it leaves nothing online.
+name: CD
+on:
+  push:
+    branches: [production]
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: windows-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: The deploy
+        shell: bash
+        run: bash scripts/deploy.sh

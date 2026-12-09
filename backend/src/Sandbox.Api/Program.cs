@@ -12,7 +12,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.MapGet("/api/health", () => Results.Ok(new { status = "ok" }));
+app.MapGet("/api/health", () => TypedResults.Ok(new Health("ok", AppVersion.Current)));
 
 var todos = app.MapGroup("/api/todos");
 
@@ -40,6 +40,8 @@ app.Run();
 public record Todo(int Id, string Title);
 
 public record NewTodo(string? Title);
+
+public record Health(string Status, string Version);
 
 public class TodoStore
 {
