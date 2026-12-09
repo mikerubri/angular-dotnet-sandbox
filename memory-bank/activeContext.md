@@ -6,6 +6,7 @@
 @branch::feature/01-health-version
 @flow::j-step{step#1}
 @plan::tasks/01-health-version/plan.md
+>block::01-health-version✓{/api/health→version=AppVersion.Current}
 
 [CONTEXT]
 ©User>studying::Course{how-deploy-works,m01-tre-modi,exercise§7.point5}

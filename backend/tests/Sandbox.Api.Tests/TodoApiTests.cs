@@ -33,6 +33,19 @@ public class TodoApiTests(WebApplicationFactory<Program> factory)
     }
 
     [Fact]
+    public async Task Health_ReturnsTheVersionOfTheBuild()
+    {
+        var client = factory.CreateClient();
+
+        var health = await client.GetFromJsonAsync<Health>("/api/health", Cancel);
+
+        Assert.NotNull(health);
+        Assert.Equal("ok", health.Status);
+        Assert.Equal(AppVersion.Current, health.Version);
+        Assert.Matches("^[0-9a-f]{7}$", health.Version);
+    }
+
+    [Fact]
     public async Task Post_without_title_is_rejected()
     {
         var client = factory.CreateClient();
